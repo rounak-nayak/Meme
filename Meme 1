@@ -1,0 +1,82 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Weak AI Chatbot</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+    }
+    .chatbox {
+      width: 400px;
+      margin: 50px auto;
+      background: white;
+      padding: 15px;
+      border-radius: 8px;
+    }
+    #chat {
+      height: 300px;
+      overflow-y: auto;
+      border: 1px solid #ccc;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    input {
+      width: 75%;
+      padding: 8px;
+    }
+    button {
+      padding: 8px;
+      width: 20%;
+    }
+    .user { color: blue; }
+    .bot { color: green; }
+  </style>
+</head>
+<body>
+
+<div class="chatbox">
+  <h3>Weak AI Chatbot</h3>
+  <div id="chat"></div>
+  <input type="text" id="userInput" placeholder="Ask something..." />
+  <button onclick="chat()">Send</button>
+</div>
+
+<script>
+function chat() {
+  let input = document.getElementById("userInput").value.toLowerCase();
+  let chatBox = document.getElementById("chat");
+
+  chatBox.innerHTML += "<div class='user'><b>You:</b> " + input + "</div>";
+
+  let reply = "I don't understand that.";
+
+  if (input.includes("hello") || input.includes("hi")) {
+    reply = "Hello! How can I help you?";
+  }
+  else if (input.includes("your name")) {
+    reply = "I am a weak AI chatbot.";
+  }
+  else if (input.includes("what is ai")) {
+    reply = "AI means Artificial Intelligence. I am a narrow AI.";
+  }
+  else if (input.includes("time")) {
+    reply = "Current time is " + new Date().toLocaleTimeString();
+  }
+  else if (input.includes("date")) {
+    reply = "Today's date is " + new Date().toLocaleDateString();
+  }
+  else if (input.includes("bye")) {
+    reply = "Goodbye! Have a nice day.";
+  }
+
+  chatBox.innerHTML += "<div class='bot'><b>AI:</b> " + reply + "</div>";
+  document.getElementById("userInput").value = "";
+  chatBox.scrollTop = chatBox.scrollHeight;
+}
+</script>
+
+</body>
+</html>
